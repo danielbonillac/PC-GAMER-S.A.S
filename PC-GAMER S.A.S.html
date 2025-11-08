@@ -1,0 +1,213 @@
+    <!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PC-GAMER S.A.S – Ensamblado y Venta de Componentes</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Verdana,sans-serif;background:#0b0b0b;color:#f0f0f0;scroll-behavior:smooth}
+header{background:linear-gradient(90deg,#00ff99,#00ccff);text-align:center;padding:25px;box-shadow:0 0 20px #00ff9966;color:#111}
+header h1{font-size:2.5em;margin-bottom:5px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;background:#111;padding:15px 0;position:sticky;top:0;z-index:100}
+nav a{color:#eee;margin:0 15px;text-decoration:none;font-weight:bold}
+nav a:hover{color:#00ff99}
+section{max-width:1100px;margin:auto;padding:60px 20px}
+h2{text-align:center;color:#00ff99;margin-bottom:25px}
+p{line-height:1.6;font-size:1.1em}
+/* Productos */
+.productos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px}
+.card{background:#161616;border-radius:15px;overflow:hidden;box-shadow:0 0 15px #00ff9944;transition:.3s}
+.card:hover{transform:scale(1.05);box-shadow:0 0 25px #00ff9988}
+.card img{width:100%;height:200px;object-fit:cover}
+.card h3{margin:15px;color:#00ff99}
+.card p{margin:0 15px 10px}
+.card button{background:#00ff99;color:#111;border:none;border-radius:8px;padding:10px 20px;margin:10px 15px 20px;cursor:pointer;font-weight:bold}
+.card button:hover{background:#00ccff}
+/* Carrito */
+#carrito{background:#111;border-radius:10px;padding:20px;box-shadow:0 0 15px #00ff9944}
+#carrito ul{list-style:none;margin:10px 0}
+#carrito li{border-bottom:1px solid #333;padding:8px 0}
+#vaciar{background:#ff3333;color:#fff;border:none;padding:8px 15px;border-radius:6px;cursor:pointer}
+#vaciar:hover{background:#ff6666}
+/* Métodos de pago */
+.metodos{display:flex;justify-content:center;flex-wrap:wrap;gap:30px;margin-top:20px}
+.metodos img{width:100px;filter:brightness(0) invert(1);transition:.3s}
+.metodos img:hover{transform:scale(1.1)}
+/* Chatbot */
+#chatbot{position:fixed;bottom:80px;right:20px;background:#161616;border:2px solid #00ff99;border-radius:10px;width:300px;max-height:400px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 0 15px #00ff9944}
+#chatbot-header{background:#00ff99;color:#111;text-align:center;padding:10px;font-weight:bold}
+#chatbot-mensajes{flex:1;padding:10px;overflow-y:auto;font-size:.9em}
+#chatbot-input{display:flex}
+#chatbot-input input{flex:1;padding:8px;border:none;outline:none}
+#chatbot-input button{background:#00ff99;border:none;padding:8px 10px;cursor:pointer}
+#chatbot-btn{position:fixed;bottom:20px;right:20px;background:#00ff99;color:#111;border:none;border-radius:50%;width:55px;height:55px;font-size:24px;cursor:pointer;box-shadow:0 0 10px #00ff9944}
+/* Redes sociales */
+.redes{text-align:center;margin-top:25px}
+.redes a{color:#00ff99;margin:0 15px;font-size:1.8em}
+.redes a:hover{color:#00ccff}
+footer{background:#111;text-align:center;padding:30px;border-top:2px solid #00ff99;color:#aaa;font-size:.9em}
+footer strong{color:#00ff99}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>PC-GAMER S.A.S</h1>
+  <p>Ensamblado y venta de componentes y accesorios de alto rendimiento</p>
+</header>
+
+<nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#productos">Productos</a>
+  <a href="#carrito">Carrito</a>
+  <a href="#pagos">Pagos</a>
+  <a href="#contacto">Contacto</a>
+</nav>
+
+<section id="inicio">
+  <h2>Sobre Nosotros</h2>
+  <p><strong>PC-GAMER S.A.S</strong> se especializa en el <b>ensamblado y venta de computadores gamer y de trabajo</b>. Ofrecemos equipos personalizados, mantenimiento de hardware y software, y asesoría en compra de componentes.</p>
+</section>
+
+<section id="productos">
+  <h2>Nuestros Productos</h2>
+  <div class="productos">
+    <div class="card">
+      <img src="IMAGENES/PCGAMER.png" alt="PC Gamer RGB">
+      <h3>Computador Gamer RGB</h3>
+      <p>$4.500.000 COP</p>
+      <button onclick="agregarCarrito('Computador Gamer RGB',4500000)">Agregar al carrito</button>
+    </div>
+    <div class="card">
+      <img src="IMAGENES/pctrabajo.avif" alt="Computador de trabajo">
+      <h3>Computador de Trabajo</h3>
+      <p>$3.200.000 COP</p>
+      <button onclick="agregarCarrito('Computador de Trabajo',3200000)">Agregar al carrito</button>
+    </div>
+    <div class="card">
+      <img src="IMAGENES/accesorios.webp" alt="Kit de periféricos">
+      <h3>Kit Gamer (Teclado + Mouse + Headset)</h3>
+      <p>$420.000 COP</p>
+      <button onclick="agregarCarrito('Kit Gamer',420000)">Agregar al carrito</button>
+    </div>
+    <div class="card">
+      <img src="IMAGENES/rx9060.jpg" alt="Tarjeta gráfica RX">
+      <h3>Tarjeta Gráfica RX 9060 XT 16GB</h3>
+      <p>$2.250.000 COP</p>
+      <button onclick="agregarCarrito('Tarjeta Gráfica RX 9060 XT 16GB',2250000)">Agregar al carrito</button>
+    </div>
+    <div class="card">
+      <img src="IMAGENES/ram16x2.jpg" alt="Memoria RAM DDR5">
+      <h3>Memoria RAM DDR5 16x2 GB</h3>
+      <p>$420.000 COP</p>
+      <button onclick="agregarCarrito('Memoria RAM DDR5 16x2 GB',420000)">Agregar al carrito</button>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1606813902779-3b1e62b081de?auto=format&fit=crop&w=800&q=80" alt="Motherboard ASUS">
+      <h3>Motherboard ASUS TUF z790 Gaming</h3>
+      <p>$980.000 COP</p>
+      <button onclick="agregarCarrito('Motherboard ASUS TUF z790 Gaming',980000)">Agregar al carrito</button>
+    </div>
+  </div>
+</section>
+
+<section id="carrito">
+  <h2>🛒 Carrito de Compras</h2>
+  <ul id="lista-carrito"></ul>
+  <p><strong>Total:</strong> $<span id="total">0</span> COP</p>
+  <button id="vaciar" onclick="vaciarCarrito()">Vaciar Carrito</button>
+</section>
+
+<section id="pagos">
+  <h2>Métodos de Pago</h2>
+  <div class="metodos">
+    <img src="Metodo Pago/visa.svg" alt="Visa">
+    <img src="Metodo Pago/MasterCard.png" alt="Mastercard">
+    <img src="Metodo Pago/Paypal.png" alt="PayPal">
+    <img src="Metodo Pago/nequi.webp" alt="Nequi">
+    <img src="Metodo Pago/davipla.png" alt="Daviplata">
+  </div>
+</section>
+
+<section id="contacto">
+  <h2>Contacto</h2>
+  <p>📍 Calle 30 #51A-53 SUR, Bogotá D.C, Colombia</p>
+  <p>📞 +57 333 234 4881</p>
+  <p>📧 contacto@pcgamersas.com</p>
+  <div class="redes">
+    <a href="#"><i class="fab fa-facebook"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-x-twitter"></i></a>
+    <a href="#"><i class="fab fa-youtube"></i></a>
+  </div>
+</section>
+
+<footer>
+  <p>Desarrollada por <strong>Daniel Santiago Bonilla Canizales</strong> — Esta página es un prototipo.</p>
+  <p>&copy; 2025 PC-GAMER S.A.S. Todos los derechos reservados.</p>
+</footer>
+
+<!-- Chatbot -->
+<div id="chatbot">
+  <div id="chatbot-header">Chat PC-GAMER 🤖</div>
+  <div id="chatbot-mensajes"></div>
+  <div id="chatbot-input">
+    <input type="text" id="mensaje" placeholder="Escribe tu mensaje...">
+    <button onclick="enviarMensaje()">➤</button>
+  </div>
+</div>
+<button id="chatbot-btn"><i class="fas fa-comments"></i></button>
+
+<script>
+let carrito=[];
+function agregarCarrito(nombre,precio){
+  carrito.push({nombre,precio});
+  actualizarCarrito();
+}
+function actualizarCarrito(){
+  const lista=document.getElementById("lista-carrito");
+  const total=document.getElementById("total");
+  lista.innerHTML="";
+  let suma=0;
+  carrito.forEach(i=>{
+    const li=document.createElement("li");
+    li.textContent=`${i.nombre} — $${i.precio.toLocaleString()} COP`;
+    lista.appendChild(li);
+    suma+=i.precio;
+  });
+  total.textContent=suma.toLocaleString();
+}
+function vaciarCarrito(){carrito=[];actualizarCarrito();}
+
+// Chatbot
+const bot=document.getElementById("chatbot");
+const btn=document.getElementById("chatbot-btn");
+const mensajes=document.getElementById("chatbot-mensajes");
+btn.onclick=()=>bot.style.display=bot.style.display==="flex"?"none":"flex";
+function enviarMensaje(){
+  const input=document.getElementById("mensaje");
+  const texto=input.value.trim();
+  if(!texto)return;
+  const msgUser=document.createElement("div");
+  msgUser.textContent="👤 "+texto;
+  mensajes.appendChild(msgUser);
+  const msgBot=document.createElement("div");
+  setTimeout(()=>{
+    if(texto.toLowerCase().includes("precio"))
+      msgBot.textContent="🤖 Los precios varían según el equipo. ¿Qué producto te interesa?";
+    else if(texto.toLowerCase().includes("hola"))
+      msgBot.textContent="🤖 ¡Hola! Soy el asistente de PC-GAMER S.A.S, ¿cómo puedo ayudarte?";
+    else if(texto.toLowerCase().includes("contacto"))
+      msgBot.textContent="🤖 Puedes escribirnos a contacto@pcgamersas.com o al WhatsApp +57 3101234567.";
+    else
+      msgBot.textContent="🤖 Gracias por tu mensaje. Un asesor te contactará pronto.";
+    mensajes.appendChild(msgBot);
+    mensajes.scrollTop=mensajes.scrollHeight;
+  },700);
+  input.value="";
+}
+</script>
+</body>
+</html>
